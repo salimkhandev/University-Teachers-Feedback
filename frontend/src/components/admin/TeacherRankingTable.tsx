@@ -64,7 +64,7 @@ export default function TeacherRankingTable({ rankings }: Props) {
         return { ...prev, [teacherId]: [...h, { role: 'model', content: res.data.reply }] };
       });
 
-      // Update the invisible backend history array (handling potential compaction)
+      // Update the invisible backend history array (handling' potential compaction)
       setBackendHistories(prev => {
         const base = res.data.compactedHistory || historyToSend;
         return { ...prev, [teacherId]: [...base, { role: 'user', content: text }, { role: 'model', content: res.data.reply }] };
